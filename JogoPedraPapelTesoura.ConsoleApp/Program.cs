@@ -1,27 +1,8 @@
 ﻿using System.Security.Cryptography;
 
-class Program
+class Jogador
 {
-    static void Main(string[] args)
-    {
-        while (true)
-        {    
-            //Console.Clear();
-
-            // Lógica do Jogo
-            //1 .Escolha do Jogador (Input)
-            int escolhaJogador = ObterEscolhaJogador();
-            
-            //2. Escolha do computador
-            int escolhaComputador = ObterEscolhaComputador();
-
-            //3. Comparação do Jogo
-            CompararEscolhas(escolhaJogador, escolhaComputador);
-            
-        } 
-    }
-    
-    static int ObterEscolhaJogador()
+    public static int ObterEscolha()
     {
         int escolhaJogador;    
             
@@ -48,13 +29,19 @@ class Program
 
         return escolhaJogador;    
     }
+}
 
-    static int ObterEscolhaComputador()
+class Computador
+{
+    public static int ObterEscolha()
     {
         return RandomNumberGenerator.GetInt32(1, 4);
     }
+}
 
-    static void CompararEscolhas(int escolhaJogador, int escolhaComputador)
+class Jogo
+{
+    public static void CompararEscolhas(int escolhaJogador, int escolhaComputador)
     {
         const int ESCOLHA_PEDRA = 1;
         const int ESCOLHA_PAPEL = 2;
@@ -110,6 +97,26 @@ class Program
             }
         }    
     }
+}
 
-    
+class Program
+{
+    static void Main(string[] args)
+    {
+        while (true)
+        {    
+            //Console.Clear();
+
+            // Lógica do Jogo
+            //1 .Escolha do Jogador (Input)
+            int escolhaJogador = Jogador.ObterEscolha();
+            
+            //2. Escolha do computador
+            int escolhaComputador = Computador.ObterEscolha();
+
+            //3. Comparação do Jogo
+            Jogo.CompararEscolhas(escolhaJogador, escolhaComputador);
+            
+        } 
+    }     
 }
