@@ -49,50 +49,77 @@ class Jogo
         
         if (escolhaJogador == escolhaComputador)
         {
+            if (escolhaJogador == ESCOLHA_PEDRA)
+            {
+                Console.WriteLine("-------------------");
+                Console.WriteLine("Pedra vs Pedra");
+            }
+        else if (escolhaJogador == ESCOLHA_PAPEL)
+            {
+                Console.WriteLine("-------------------");
+                Console.WriteLine("Papel vs Papel");
+            }
+        else if (escolhaJogador == ESCOLHA_TESOURA)
+            {
+                Console.WriteLine("-------------------");
+                Console.WriteLine("Tesoura vs Tesoura");
+            }
+
+            Console.WriteLine("-------------------");
             Console.WriteLine("Empate!");
+            Console.WriteLine("-------------------");
         }
         else if (escolhaJogador == ESCOLHA_PEDRA)
         {
+            Console.WriteLine("-------------------");
             Console.Write("Pedra vs ");
 
             if (escolhaComputador == ESCOLHA_PAPEL)
             {
                 Console.WriteLine("Papel");
+                Console.WriteLine("-------------------");
                 Console.WriteLine("O computador venceu!");
             }
             else if (escolhaComputador == ESCOLHA_TESOURA)
             {
                 Console.WriteLine("Tesoura");
+                Console.WriteLine("-------------------");
                 Console.WriteLine("Você venceu!");
             }
         }
         else if (escolhaJogador == ESCOLHA_PAPEL)
         {
+            Console.WriteLine("-------------------");
             Console.Write("Papel vs ");
 
             if (escolhaComputador == ESCOLHA_TESOURA)
             {
                 Console.WriteLine("Tesoura");
+                Console.WriteLine("-------------------");
                 Console.WriteLine("O computador venceu!");
             }
             else if (escolhaComputador == ESCOLHA_PEDRA)
             {
                 Console.WriteLine("Pedra");
+                Console.WriteLine("-------------------");
                 Console.WriteLine("Você venceu!");
             }
         }
         else if (escolhaJogador == ESCOLHA_TESOURA)
         {
+            Console.WriteLine("-------------------");
             Console.Write("Tesoura vs ");
 
             if (escolhaComputador == ESCOLHA_PEDRA)
             {
                 Console.WriteLine("Pedra");
+                Console.WriteLine("-------------------");
                 Console.WriteLine("O computador venceu!");
             }
             else if (escolhaComputador == ESCOLHA_PAPEL)
             {
                 Console.WriteLine("Papel");
+                Console.WriteLine("-------------------");
                 Console.WriteLine("Você venceu!");
             }
         }    
@@ -100,23 +127,37 @@ class Jogo
 }
 
 class Program
-{
-    static void Main(string[] args)
+{   static void Main(string[] args)
     {
         while (true)
-        {    
-            //Console.Clear();
+        {
+            ExibirTitulo();
 
-            // Lógica do Jogo
-            //1 .Escolha do Jogador (Input)
             int escolhaJogador = Jogador.ObterEscolha();
             
-            //2. Escolha do computador
             int escolhaComputador = Computador.ObterEscolha();
 
-            //3. Comparação do Jogo
             Jogo.CompararEscolhas(escolhaJogador, escolhaComputador);
-            
+
+            if (!JogadorDesejaContinuar())
+                break;
+                        
         } 
-    }     
+    } 
+    static void ExibirTitulo()
+    {
+        Console.Clear();
+        Console.WriteLine("-----------------------");
+        Console.WriteLine("Pedra, Papel, Tesoura");
+        Console.WriteLine("-----------------------");
+    }
+
+    static bool JogadorDesejaContinuar()
+    {
+        Console.Write("Deseja continuar? (S/N) ");
+        if (Console.ReadLine()?.ToUpper() != "S")
+            return false;
+
+        return true;
+    }    
 }
