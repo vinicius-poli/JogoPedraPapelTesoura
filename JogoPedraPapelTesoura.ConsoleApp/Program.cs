@@ -66,7 +66,9 @@ class Jogo
             }
 
             Console.WriteLine("-------------------");
+            Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("Empate!");
+            Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("-------------------");
         }
         else if (escolhaJogador == ESCOLHA_PEDRA)
@@ -78,13 +80,19 @@ class Jogo
             {
                 Console.WriteLine("Papel");
                 Console.WriteLine("-------------------");
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine("O computador venceu!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine("-------------------");
             }
             else if (escolhaComputador == ESCOLHA_TESOURA)
             {
                 Console.WriteLine("Tesoura");
                 Console.WriteLine("-------------------");
+                Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine("Você venceu!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine("-------------------");
             }
         }
         else if (escolhaJogador == ESCOLHA_PAPEL)
@@ -96,13 +104,19 @@ class Jogo
             {
                 Console.WriteLine("Tesoura");
                 Console.WriteLine("-------------------");
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine("O computador venceu!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine("-------------------");
             }
             else if (escolhaComputador == ESCOLHA_PEDRA)
             {
                 Console.WriteLine("Pedra");
                 Console.WriteLine("-------------------");
+                Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine("Você venceu!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine("-------------------");
             }
         }
         else if (escolhaJogador == ESCOLHA_TESOURA)
@@ -114,13 +128,19 @@ class Jogo
             {
                 Console.WriteLine("Pedra");
                 Console.WriteLine("-------------------");
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine("O computador venceu!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine("-------------------");
             }
             else if (escolhaComputador == ESCOLHA_PAPEL)
             {
                 Console.WriteLine("Papel");
                 Console.WriteLine("-------------------");
+                Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine("Você venceu!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine("-------------------");
             }
         }    
     }
@@ -145,11 +165,20 @@ class Program
         } 
     } 
     static void ExibirTitulo()
-    {
+    {        
         Console.Clear();
+
+        Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("-----------------------");
-        Console.WriteLine("Pedra, Papel, Tesoura");
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.Write("PEDRA ");
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.Write("PAPEL ");
+        Console.ForegroundColor = ConsoleColor.Blue;
+        Console.WriteLine("TESOURA");
+        Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("-----------------------");
+        Console.ForegroundColor = ConsoleColor.White;
     }
 
     static bool JogadorDesejaContinuar()
